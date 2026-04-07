@@ -1,0 +1,1 @@
+"""Secretary application package."""
