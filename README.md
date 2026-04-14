@@ -1,6 +1,6 @@
 # Secretary
 
-SMS-first personal secretary MVP built with FastAPI, SQLAlchemy, Postgres-ready models, Twilio webhooks, Google Calendar integration, and OpenAI-assisted message formatting.
+SMS-first personal secretary MVP built with FastAPI, SQLAlchemy, Postgres, Twilio webhooks, Google Calendar integration, and OpenAI-assisted message formatting.
 
 ## What it does
 
@@ -13,17 +13,50 @@ SMS-first personal secretary MVP built with FastAPI, SQLAlchemy, Postgres-ready 
 
 - FastAPI
 - SQLAlchemy + Alembic
-- Postgres in production, SQLite-friendly for local tests
+- Postgres locally and in production
 - Twilio for SMS
 - Google Calendar API
 - OpenAI Responses API
 
 ## Quickstart
 
-1. Create a virtualenv and install dependencies.
-2. Copy `.env.example` to `.env` and fill in credentials.
-3. Run migrations.
-4. Start the API with `uvicorn app.main:app --reload`.
+1. Start Postgres with Docker Compose.
+2. Create a virtualenv and install dependencies.
+3. Copy `.env.example` to `.env` and fill in credentials.
+4. Run migrations.
+5. Start the API with `uvicorn app.main:app --reload`.
+
+### Local Postgres
+
+Start the database:
+
+```bash
+docker compose up -d db
+```
+
+The default local connection string is:
+
+```bash
+postgresql+psycopg://secretary:secretary@127.0.0.1:5432/secretary
+```
+
+Check that Postgres is up:
+
+```bash
+docker compose ps
+```
+
+Run migrations:
+
+```bash
+alembic upgrade head
+```
+
+Start the API:
+
+```bash
+uvicorn app.main:app --reload
+```
 
 ## Environment
 
@@ -54,5 +87,5 @@ See `.env.example` for the expected settings. Important values:
 Run:
 
 ```bash
-pytest
+python3 -m pytest
 ```

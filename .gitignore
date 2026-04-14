@@ -5,3 +5,5 @@ __pycache__/
 *.egg-info/
 .env
 secretary.db
+postgres_data/
+.env.example
